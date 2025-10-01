@@ -1,0 +1,42 @@
+<?xml version="1.0"?>
+<flowgorithm fileversion="4.2">
+    <attributes>
+        <attribute name="name" value="Intro programming Lab 4 (Perez-Hernandez, J.)"/>
+        <attribute name="authors" value="maste"/>
+        <attribute name="about" value=""/>
+        <attribute name="saved" value="2025-09-29 08:12:31 PM"/>
+        <attribute name="created" value="bWFzdGU7SkFWSTsyMDI1LTA5LTI5OzA3OjMyOjIyIFBNOzIxMjU="/>
+        <attribute name="edited" value="bWFzdGU7SkFWSTsyMDI1LTA5LTI5OzA4OjEyOjMxIFBNOzE7MjIzMg=="/>
+    </attributes>
+    <function name="Main" type="None" variable="">
+        <parameters/>
+        <body>
+            <comment text="Javier Perez-Hernandez&#13;&#10;9/29/25&#13;&#10;Calculating the worth of an IRA with time, annual contributions and interests rates."/>
+            <declare name="interestEarned" type="Real" array="False" size=""/>
+            <declare name="year" type="Real" array="False" size=""/>
+            <declare name="iraBalance" type="Real" array="False" size=""/>
+            <declare name="interestRate" type="Real" array="False" size=""/>
+            <declare name="annualContribution" type="Real" array="False" size=""/>
+            <declare name="interestRatePercent" type="Real" array="False" size=""/>
+            <declare name="years" type="Real" array="False" size=""/>
+            <output expression="&quot;Please enter your annual IRA contribution amount (e.g., 5500):&quot;" newline="True"/>
+            <input variable="annualContribution"/>
+            <output expression="&quot;Please enter the annual interest rate (as apercentage, e.g., 7):&quot;" newline="True"/>
+            <input variable="interestRatePercent"/>
+            <output expression="&quot;Please enter the number of years to save (e.g, 25):&quot;" newline="True"/>
+            <input variable="years"/>
+            <assign variable="iraBalance" expression="0"/>
+            <assign variable="year" expression="1"/>
+            <while expression="year&lt;=years">
+                <assign variable="iraBalance" expression="iraBalance+annualContribution"/>
+                <assign variable="interestRate" expression="0.5"/>
+                <assign variable="interestEarned" expression="iraBalance*interestRate"/>
+                <assign variable="iraBalance" expression="iraBalance+interestEarned"/>
+                <assign variable="interestRatePercent" expression="interestRate/100"/>
+                <output expression="&quot;At the end of the year&quot; &amp; year &amp; &quot;your IRA value is: $&quot; &amp; iraBalance" newline="True"/>
+                <assign variable="year" expression="year+1"/>
+            </while>
+            <output expression="&quot;Calculation complete.&quot;" newline="True"/>
+        </body>
+    </function>
+</flowgorithm>
